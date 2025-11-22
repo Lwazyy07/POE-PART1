@@ -25,151 +25,128 @@ private static int messageCounter = 1;
     
     public static void main(String[] args) {
       
-        // TODO code application logic here
+     Scanner scanner = new Scanner(System.in);
+        LoginDetails obj = new LoginDetails();
        
-
-
-
-
-
-    
-   
+        String recipient = null;
+        String username = "";
+        String password = "";
+        String cellphone = "";
+        boolean exit = false;
+        boolean login = false;
        
-    
-       
-       Scanner scanner =new Scanner(System.in);
-       LoginDetails obj = new LoginDetails ();
-       
-       String recipient = null;
-     
-       Messages.isValidRecipient(recipient);
-       String username="";
-       String password = "";
-       String cellphone="";
-       boolean exit = false;
-       boolean login = false;
-       Messages.generateMessageID();
-       
-       obj.Reg(username, password,cellphone);
-       
-       
-   
-       System.out.println("Hi there welcome to my App");
+        System.out.println("Hi there welcome to my App");
         System.out.println("=============================");
           
-        
-        
-       while (!exit&& !login) {
+        while (!exit && !login) {
             System.out.println("=============================");
-
-       System.out.println("1. Register");
-        System.out.println("2. Login");
-        System.out.println("3. Exit");
-         System.out.print("Please select an option: "); 
+            System.out.println("1. Register");
+            System.out.println("2. Login");
+            System.out.println("3. Exit");
+            System.out.print("Please select an option: "); 
          
-          // Validate menu option input
-            int option = scanner.nextInt();
-            
-        //for 3 switch options
-        switch(option){
-            case 1 :
-                //Registration code
-                 do{
-            System.out.println("Hey ,Please enter a username" +" less than 5 characters and contains a '_' underscore");
-             username =scanner.next();
-              obj.username=username;
-             if(obj.ValidUsername(username)){
-                 System.out.println("Username succesfully captured.");
-             }else{
-                 System.out.println("Username is not correctly formatted,please ensure that"+
-                         "your username contains an uderscore and is no more than five characters");
-             }
-             
-        }while(!obj.ValidUsername(username));// run loop until username is good
-        
-         do {
-    System.out.println("Please enter your password (min 8 characters, must contain: capital letter, number, special character):");
-    password = scanner.next();
-    obj.password = password;
-    obj.username= username;
-
-    if (obj.ValidPassword(password)) {
-        System.out.println("Password successfully added.");
-    } else {
-        System.out.println("Password does not meet complexity requirements.");
-    }
-   }while (!obj.ValidPassword(password));      
-        
-        
-        do {
-            System.out.println("Please enter your SA (+27) number (12 characters total):");
-            cellphone = scanner.next();
-            obj.cellphone = cellphone; // store cellphone input
-
-            if (obj.ValidCellnumber(cellphone)) {
-                System.out.println("Cellphone number succesfully added.");
-            } else {
-                System.out.println("Cellphone number incorrectly formatted or does not contain international"
-                        + "code.");
+            // Validate menu option input
+            int option = 0;
+            try {
+                option = scanner.nextInt();
+                scanner.nextLine(); // Consume newline
+            } catch (Exception e) {
+                System.out.println("Invalid input. Please enter a number.");
+                scanner.nextLine(); // Clear invalid input
+                continue;
             }
-            } while (!obj.ValidCellnumber(cellphone));
-             
-         
-       
-                        break;   
-               
-            case 2:          
             
-                 // Login process
+            switch(option) {
+                case 1:
+                    // Registration code
+                    do {
+                        System.out.println("Hey, Please enter a username less than 5 characters and contains a '_' underscore");
+                        username = scanner.nextLine();
+                        obj.username = username;
+                        if(obj.ValidUsername(username)) {
+                            System.out.println("Username successfully captured.");
+                        } else {
+                            System.out.println("Username is not correctly formatted, please ensure that your username contains an underscore and is no more than five characters");
+                        }
+                    } while(!obj.ValidUsername(username));
+        
+                    do {
+                        System.out.println("Please enter your password (min 8 characters, must contain: capital letter, number, special character):");
+                        password = scanner.nextLine();
+                        obj.password = password;
+                        obj.username = username;
+
+                        if (obj.ValidPassword(password)) {
+                            System.out.println("Password successfully added.");
+                        } else {
+                            System.out.println("Password does not meet complexity requirements.");
+                        }
+                    } while (!obj.ValidPassword(password));      
+        
+                    do {
+                        System.out.println("Please enter your SA (+27) number (12 characters total):");
+                        cellphone = scanner.nextLine();
+                        obj.cellphone = cellphone;
+
+                        if (obj.ValidCellnumber(cellphone)) {
+                            System.out.println("Cellphone number successfully added.");
+                        } else {
+                            System.out.println("Cellphone number incorrectly formatted or does not contain international code.");
+                        }
+                    } while (!obj.ValidCellnumber(cellphone));
+                    break;
+               
+                case 2:          
+                    // Login process
                     System.out.println("\n--- Login ---");
                     
-                   if (username == null || username.isEmpty()) {
+                    if (username == null || username.isEmpty()) {
                         System.out.println("No account registered yet. Please register first.");
                         break;
                     }
+                    
                     System.out.println("Please enter your username:");
-                    String enteredUsername = scanner.next();
+                    String enteredUsername = scanner.nextLine();
                     
                     System.out.println("Please enter your password:");
-                    String enteredPassword = scanner.next();
+                    String enteredPassword = scanner.nextLine();
                     
                     if (obj.Login(enteredUsername, enteredPassword)) {
-                        System.out.println(" Login successful! Welcome,"+ username  );
+                        System.out.println("Login successful! Welcome, " + username);
                         // Set number of messages
                         if (!messagesSet) {
                             System.out.print("How many messages do you wish to send? ");
-                            maxMessages = scanner.nextInt();
-                            scanner.nextLine(); // Consume newline
-                            messagesSet = true;
+                            try {
+                                maxMessages = scanner.nextInt();
+                                scanner.nextLine(); // Consume newline
+                                messagesSet = true;
+                            } catch (Exception e) {
+                                System.out.println("Invalid input. Setting default to 5 messages.");
+                                maxMessages = 5;
+                                messagesSet = true;
+                            }
                         }
-                         showMessagingMenu( scanner, username);
-                } else {
-                    
-                        System.out.println(" Login failed. Invalid username or password.");
+                        showMessagingMenu(scanner, username);
+                        login = true;
+                    } else {
+                        System.out.println("Login failed. Invalid username or password.");
                     }
-                    login=true;
                     break;
                     
-                //code for login
-            case 3:
-                System.out.println( "Goodbye..");
-                exit=true;
-                // code for exit
-                break;
-            default:
-                System.out.println("You have selected an invalid option");
-        
-        }
+                case 3:
+                    System.out.println("Goodbye..");
+                    exit = true;
+                    break;
+                    
+                default:
+                    System.out.println("You have selected an invalid option");
+            }
         }
         scanner.close();      
-    
-
-}
-   
-    
+    }
 
     private static void showMessagingMenu(Scanner scanner, String username) {
-    boolean quitMessaging = false;
+        boolean quitMessaging = false;
         int messagesSent = 0;
         
         System.out.println("\n====================================");
@@ -177,24 +154,23 @@ private static int messageCounter = 1;
         System.out.println("====================================");
         System.out.println("You can send up to " + maxMessages + " messages");
 
-        while (!quitMessaging&& messagesSent < maxMessages) {
+        while (!quitMessaging && messagesSent < maxMessages) {
             System.out.println("\n--- QuickChat Menu ---");
             System.out.println("Messages sent: " + messagesSent + "/" + maxMessages);
             System.out.println("1. Send Message");
             System.out.println("2. Send Stored Messages");
-            System.out.println("3. Coming Soon");
+            System.out.println("3. Message Operations");
             System.out.println("4. Quit");
             System.out.print("Please select an option: ");
 
-          // Add input validation
-        if (!scanner.hasNextInt()) {
-            System.out.println("Invalid input. Please enter a number between 1-4.");
-            scanner.nextLine(); // clear invalid input
-            continue;
-        }
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid input. Please enter a number between 1-4.");
+                scanner.nextLine(); // clear invalid input
+                continue;
+            }
 
-        int messagingOption = scanner.nextInt();
-        scanner.nextLine();//consume newline
+            int messagingOption = scanner.nextInt();
+            scanner.nextLine(); // consume newline
 
             switch (messagingOption) {
                 case 1:
@@ -202,8 +178,9 @@ private static int messageCounter = 1;
                         System.out.println("You have reached your message limit of " + maxMessages + " messages.");
                         break;
                     }
-                    sendMessage(scanner, messagesSent +1);  
-                    messagesSent++;
+                    if (sendMessage(scanner, messagesSent + 1)) {
+                        messagesSent++;
+                    }
                     break;
                     
                 case 2:
@@ -211,7 +188,7 @@ private static int messageCounter = 1;
                     break;
                     
                 case 3:
-                    System.out.println("This feature is coming soon! Stay tuned for updates.");
+                    MessageOperation();
                     break;
                     
                 case 4:
@@ -230,12 +207,9 @@ private static int messageCounter = 1;
         }
     }
     
-    
-    private static void sendMessage(Scanner scanner, int messageNumber) {
-        
-         String messageID = Messages.generateMessageID();
-      // Now messageID variable contains the random number
-         System.out.println("Message ID: " + messageID);
+    private static boolean sendMessage(Scanner scanner, int messageNumber) {
+        String messageID = Messages.generateMessageID();
+        System.out.println("Message ID: " + messageID);
          
         // Get recipient
         String recipient;
@@ -249,26 +223,24 @@ private static int messageCounter = 1;
        
         // Get message
         String message;
-        
-        do {
+        while (true) {
             System.out.print("Enter your message (max 250 characters): "); 
             message = scanner.nextLine();
-            if (message.length() < 250 ) {
-                System.out.println("Message Sent");
-              break;// exit loop whne answer valid  
-            }else{ 
-                System.out.println("Message too long! Maximum 250 characters allowed.");
-            }
-           
             
-        } while (message.length() < 250);
+            if (message.length() <= 250 && !message.trim().isEmpty()) {
+                System.out.println("Message content accepted.");
+                break;
+            } else if (message.length() > 250) { 
+                System.out.println("Message too long! Maximum 250 characters allowed.");
+            } else {
+                System.out.println("Message cannot be empty.");
+            }
+        }
         
-         // Generate message hash
-       // Create Messages object and generate hash
-Messages newMessage = new Messages(messageID, messageNumber, recipient,message ,"");
-String messageHash = newMessage.GenerateMessageHash(); // Call the instance method
-
-System.out.println("Generated Message Hash: " + messageHash);
+        // Generate message hash
+        Messages newMessage = new Messages(messageID, messageNumber, recipient, message, "");
+        String messageHash = newMessage.GenerateMessageHash();
+        System.out.println("Generated Message Hash: " + messageHash);
         
         // Ask for action
         System.out.println("\nChoose an action for this message:");
@@ -277,48 +249,46 @@ System.out.println("Generated Message Hash: " + messageHash);
         System.out.println("3. Store message to send later");
         System.out.print("Select option: ");
         
-     String Disregarded_Messages="";
-     
-       int action =0;
-try {
-    action = Integer.parseInt(scanner.nextLine());
-} catch (NumberFormatException e) {
-    System.out.println("Invalid input. Message stored by default.");
-    action = 3; // Default to store message
-}
+        int action = 0;
+        try {
+            String input = scanner.nextLine().trim();
+            action = Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Message stored by default.");
+            action = 3;
+        }
 
-        
+        // Process the action
         switch (action) {
             case 1:
+                try {
+                    String sentDetails = formatMessageDetailsForDialog(newMessage);
+                    JOptionPane.showMessageDialog(null, sentDetails, "Message Sent Successfully", JOptionPane.INFORMATION_MESSAGE);
+                    System.out.println("Message sent successfully!");
+                    return true;
+                } catch (Exception e) {
+                    System.out.println("Error displaying dialog. Message sent to: " + recipient);
+                    System.out.println("Message: " + message);
+                    return true;
+                }
                 
-             String sentDetails = formatMessageDetailsForDialog(newMessage);
-        JOptionPane.showMessageDialog(null, sentDetails, "Message Sent Successfully", JOptionPane.INFORMATION_MESSAGE);
-        System.out.println("Message sent successfully!");
-        break;
-                
-
-       
             case 2:
-                // Disregard message
                 System.out.println("Message disregarded.");
-                messageCounter--; // Decrement counter since we're not using this message
-                break;
+                return false;
+                
             case 3:
-                // Store message
-                storedMessages.add(newMessage );
+                storedMessages.add(newMessage);
                 System.out.println("Message stored for later sending.");
-                messageCounter--; // Decrement counter since we're storing it
-                break;
+                return false;
+                
             default:
                 System.out.println("Invalid option. Message stored by default.");
                 storedMessages.add(newMessage);
-                messageCounter--;
+                return false;
         }
     }
-    
         
     private static void sendStoredMessages() {
-        
         if (storedMessages.isEmpty()) {
             System.out.println("No stored messages to send.");
             return;
@@ -333,103 +303,180 @@ try {
         System.out.println("All stored messages have been sent.");
     }
     
-     
-   
+    public static void displayMessageDetails(Messages message) {
+        String details = "MESSAGE SENT SUCCESSFULLY!\n\n" +
+                "Message ID: " + message.getMessageID() + "\n" +
+                "Message Hash: " + message.getMessageHash() + "\n" +
+                "Recipient: " + message.getRecipient() + "\n" +
+                "Message: " + message.getMessage() + "\n" +
+                "Message Number: " + message.getMessageNumber() + "\n\n" +
+                "Timestamp: " + java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
         
-        
-       
-       public static void displayMessageDetails(Messages message) {
-    String details = "MESSAGE SENT SUCCESSFULLY!\n\n" +
-            "Message ID: " + message.getMessageID() + "\n" +
-            "Message Hash: " + message.getMessageHash() + "\n" +
-            "Recipient: " + message.getRecipient() + "\n" +
-            "Message: " + message.getMessage() + "\n" +
-            "Message Number: " + message.getMessageNumber() + "\n\n" +
-            "Timestamp: " + java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        System.out.println(details);
+        JOptionPane.showMessageDialog(null, details, "Message Sent", JOptionPane.INFORMATION_MESSAGE);
+    }
     
-    System.out.println(details); // Print to console
-    JOptionPane.showMessageDialog(null, details, "Message Sent", JOptionPane.INFORMATION_MESSAGE); // Show in dialog
-}
-       // Format message details for JOptionPane display
-private static String formatMessageDetailsForDialog(Messages message) {
-    return "MESSAGE SENT SUCCESSFULLY!\n\n" +
-           "Message ID: " + message.getMessageID() + "\n" +
-           "Message Hash: " + message.getMessageHash() + "\n" +
-           "Recipient: " + message.getRecipient() + "\n" +
-           "Message: " + message.getMessage() + "\n" +
-           "Message Number: " + message.getMessageNumber() + "\n\n" +
-           "Timestamp: " + java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-}
+    private static String formatMessageDetailsForDialog(Messages message) {
+        return "MESSAGE SENT SUCCESSFULLY!\n\n" +
+               "Message ID: " + message.getMessageID() + "\n" +
+               "Message Hash: " + message.getMessageHash() + "\n" +
+               "Recipient: " + message.getRecipient() + "\n" +
+               "Message: " + message.getMessage() + "\n" +
+               "Message Number: " + message.getMessageNumber() + "\n\n" +
+               "Timestamp: " + java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+    }
 
-// Get the number of messages from user
-        int messageCount = Integer.parseInt(JOptionPane.showInputDialog("Enter the number of messages:"));
-        
-        // Create an instance of Arrays_Methods class
-        Arrays_Methods messangerOperator = new Arrays_Methods(messageCount);
-        
-        // Loop through each message position to collect data
-        for (int i = 0; i < messageCount; i++) {
-            // Get message content from user
-            String message = JOptionPane.showInputDialog("Enter message " + (i + 1) + ":");
+    public static void MessageOperation() {
+        try {
+            // Get the number of messages from user
+            String messageCountInput = JOptionPane.showInputDialog("Enter the number of messages:");
+            if (messageCountInput == null) {
+                return; // User clicked cancel
+            }
             
-            // Get sender information
-            String sender = JOptionPane.showInputDialog("Enter sender for message " + (i + 1) + ":");
+            int messageCount = Integer.parseInt(messageCountInput);
             
-            // Get recipient information  
-            String recipient = JOptionPane.showInputDialog("Enter recipient for message " + (i + 1) + ":");
+            // Validate input
+            if (messageCount <= 0) {
+                JOptionPane.showMessageDialog(null, "Please enter a positive number of messages.");
+                return;
+            }
+
+            // Create an instance of Arrays_Methods class
+            Arrays_Methods messangerOperator = new Arrays_Methods(messageCount);
+
+            // Loop through each message position to collect data
+            for (int i = 0; i < messageCount; i++) {
+                // Get message content from user
+                String messageContent = JOptionPane.showInputDialog("Enter message " + (i + 1) + ":");
+                if (messageContent == null) continue;
+                
+                // Get sender information
+                String sender = JOptionPane.showInputDialog("Enter sender for message " + (i + 1) + ":");
+                if (sender == null) continue;
+                
+                // Get recipient information  
+                String recipient = JOptionPane.showInputDialog("Enter recipient for message " + (i + 1) + ":");
+                if (recipient == null) continue;
+                
+                // Store the complete message with sender and recipient info
+                String fullMessage = "From: " + sender + " | To: " + recipient + " | Message: " + messageContent;
+                
+                // Store recipient in the recipients array
+                messangerOperator.recipients[i] = recipient;
+                
+                // Call sentMessage method to store the message
+                messangerOperator.sentMessage(fullMessage, i + 1);
+                
+                // Generate and store message hash
+                String messageHash = Integer.toString(fullMessage.hashCode());
+                messangerOperator.savedHashMessage(messageHash, i + 1);
+                
+                // Generate and store message ID
+                String messageID = "MSG_" + (i + 1) + "_" + System.currentTimeMillis();
+                messangerOperator.MessageID(messageID, i + 1);
+            }
+
+            // Only proceed if we have messages
+            if (messageCount > 0) {
+                // Display senders and recipients
+                displaySendersAndRecipients(messangerOperator);
+
+                // Display complete report of all messages
+                messangerOperator.DisplayReport();
+
+                // Find and display the longest message
+                messangerOperator.getLongestMessage();
+
+                // Search for a specific message by ID
+                String searchID = JOptionPane.showInputDialog("Enter Message ID to search:");
+                if (searchID != null) {
+                    String foundMessage = messangerOperator.getMessageDetailsUsingID(searchID);
+                    JOptionPane.showMessageDialog(null, "Message found: " + foundMessage);
+                }
+
+                // Search for messages sent to a particular recipient
+                String searchRecipient = JOptionPane.showInputDialog("Enter recipient name to search:");
+                if (searchRecipient != null) {
+                    searchMessagesByRecipient(messangerOperator, searchRecipient);
+                }
+
+                // Option to disregard a message by hash
+                String hashToRemove = JOptionPane.showInputDialog("Enter message hash to disregard:");
+                if (hashToRemove != null) {
+                    messangerOperator.DisregardingMessageHAsh(hashToRemove);
+                }
+            } else {
+                JOptionPane.showMessageDialog(null, "No messages were entered.");
+            }
             
-            // Store the complete message with sender and recipient info
-            String fullMessage = "From: " + sender + " | To: " + recipient + " | Message: " + message;
-            
-            // Call sentMessage method to store the message
-            messangerOperator.sentMessage(fullMessage, i + 1);
-            
-            // Generate and store message hash (simple example)
-            String messageHash = Integer.toString(fullMessage.hashCode());
-            messangerOperator.savedHashMessage(messageHash, i + 1);
-            
-            // Generate and store message ID
-            String messageID = "MSG_" + (i + 1) + "_" + System.currentTimeMillis();
-            messangerOperator.MessageID(messageID, i + 1);
-            
-            // Increment the message counter
-           messangerOperator.count++;
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Invalid number entered. Please enter a valid integer.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "An error occurred: " + e.getMessage());
         }
-         messangerOperator.displaySendersAndRecipients (Arrays_Methods manager);
-        // Display complete report of all messages
-         messangerOperator.DisplayReport();
+    }
+    
+    // Add these missing methods that are called from MessageOperation
+    private static void displaySendersAndRecipients(Arrays_Methods manager) {
+        // Implementation for displaying senders and recipients
+        StringBuilder report = new StringBuilder("SENDER AND RECIPIENT REPORT:\n\n");
         
-        // Find and display the longest message
-         messangerOperator.getLongestMessage();
+        for (int i = 0; i < manager.count; i++) {
+            if (manager.sent_message[i] != null && !manager.sent_message[i].isEmpty()) {
+                String message = manager.sent_message[i];
+                int fromIndex = message.indexOf("From: ");
+                int toIndex = message.indexOf(" | To: ");
+                int messageIndex = message.indexOf(" | Message: ");
+                
+                if (fromIndex != -1 && toIndex != -1 && messageIndex != -1) {
+                    String sender = message.substring(fromIndex + 6, toIndex);
+                    String recipient = message.substring(toIndex + 7, messageIndex);
+                    
+                    report.append("Message ").append(i + 1).append(":\n")
+                          .append("  Sender: ").append(sender).append("\n")
+                          .append("  Recipient: ").append(recipient).append("\n\n");
+                }
+            }
+        }
         
-         
-        // Search for a specific message by ID
-        String searchID = JOptionPane.showInputDialog("Enter Message ID to search:");
-        String foundMessage =  messangerOperator.getMessageDetailsUsingID(searchID);
-        JOptionPane.showMessageDialog(null, "Message found: " + foundMessage);
+        JOptionPane.showMessageDialog(null, report.toString());
+    }
+    
+    private static void searchMessagesByRecipient(Arrays_Methods manager, String recipient) {
+        // Implementation for searching messages by recipient
+        StringBuilder results = new StringBuilder("MESSAGES SENT TO: " + recipient + "\n\n");
+        int foundCount = 0;
         
-        // Display sender and recipient of all sent messages
-        displaySendersAndRecipients(Arrays_Methods manager);
+        for (int i = 0; i < manager.count; i++) {
+            if (manager.sent_message[i] != null && !manager.sent_message[i].isEmpty()) {
+                String message = manager.sent_message[i];
+                int toIndex = message.indexOf(" | To: ");
+                int messageIndex = message.indexOf(" | Message: ");
+                
+                if (toIndex != -1 && messageIndex != -1) {
+                    String messageRecipient = message.substring(toIndex + 7, messageIndex);
+                    
+                    if (messageRecipient.equalsIgnoreCase(recipient)) {
+                        String messageContent = message.substring(messageIndex + 12);
+                        int fromIndex = message.indexOf("From: ");
+                        String sender = message.substring(fromIndex + 6, toIndex);
+                        
+                        results.append("Message ").append(i + 1).append(":\n")
+                              .append("  From: ").append(sender).append("\n")
+                              .append("  Message: ").append(messageContent).append("\n\n");
+                        foundCount++;
+                    }
+                }
+            }
+        }
         
-        // Search for messages sent to a particular recipient
-        String searchRecipient = JOptionPane.showInputDialog("Enter recipient name to search:");
-        searchMessagesByRecipient(Arrays_Methods manager, searchRecipient);
+        if (foundCount == 0) {
+            results.append("No messages found for recipient: ").append(recipient);
+        } else {
+            results.append("Total messages found: ").append(foundCount);
+        }
         
-        // Option to disregard a message by hash
-        String hashToRemove = JOptionPane.showInputDialog("Enter message hash to disregard:");
-         messangerOperator.DisregardingMessageHAsh(hashToRemove);
-
-    
-    
-} 
-   
-
-
-
-
-
-    
-    
-    
-    
-
+        JOptionPane.showMessageDialog(null, results.toString());
+    }
+}
